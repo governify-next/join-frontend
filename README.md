@@ -20,3 +20,5 @@ npm run dev
 ```
 
 The standalone join-backend default is `http://localhost:5907`. Open the frontend at `http://localhost:3000`.
+
+To enable **Sign in with GitHub**, register `http://localhost:3000/api/auth/github/callback` in a GitHub OAuth app for sign-in. Set `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, and `GITHUB_OAUTH_REDIRECT_URI` for Authenticator, with the redirect URI set to the Join callback. Authenticator builds the authorization URL and exchanges the callback code. Project onboarding continues to use its existing GitHub App.
