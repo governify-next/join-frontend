@@ -1,14 +1,24 @@
 import { Workflow } from "lucide-react";
 
 import { GovernifyBrand } from "@/components/governify-brand";
+import { Button } from "@/components/ui/button";
 import { LoginForm } from "./login-form";
+import { env } from "@/lib/config";
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; oauth?: string }>;
 }) {
-  const { next } = await searchParams;
+  const { next, oauth } = await searchParams;
+  const oauthError =
+    oauth === "email-required"
+      ? "Verify an email address on GitHub, then try again."
+      : oauth === "cancelled"
+        ? "GitHub sign-in was cancelled."
+        : oauth === "failed"
+          ? "GitHub sign-in could not be completed. Please try again."
+          : null;
 
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
@@ -24,10 +34,25 @@ export default async function LoginPage({
               </p>
               <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
               <p className="text-sm text-balance text-muted-foreground">
-                Use your Governify ecosystem account to continue.
+                Use your {env.FRONTEND_APP_NAME} ecosystem account to continue.
               </p>
             </div>
             <LoginForm returnTo={next || "/"} />
+            <form
+              action="/api/auth/github"
+              method="post"
+              className="mt-4 space-y-3"
+            >
+              <input name="returnTo" type="hidden" value={next || "/"} />
+              <Button type="submit" variant="outline" className="w-full">
+                Sign in with GitHub
+              </Button>
+            </form>
+            {oauthError && (
+              <p role="alert" className="mt-3 text-sm text-destructive">
+                {oauthError}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -43,8 +68,8 @@ export default async function LoginPage({
               Connect your engineering workflow.
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              Turn repository and project data into a live Governify agreement
-              in a guided flow.
+              Turn repository and project data into a live {env.FRONTEND_APP_NAME}
+              {" "}agreement in a guided flow.
             </p>
           </div>
         </div>
