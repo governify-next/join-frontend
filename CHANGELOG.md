@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/governify-next/join-frontend/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* basic GitHub login/signup implementation ([aa8c3c3](https://github.com/governify-next/join-frontend/commit/aa8c3c3821206befc1333e65c513d816d692a872))
+* integrate environment variable for frontend app name ([0df3204](https://github.com/governify-next/join-frontend/commit/0df32047ef9bc61c7bd846959d80c4833e5a909b))
+* new release ([0707d92](https://github.com/governify-next/join-frontend/commit/0707d927d6ec9ddeacc8cf82163ec0915c2f2f9e))
+
 ## [1.2.0](https://github.com/governify-next/join-frontend/compare/v1.1.1...v1.2.0) (2026-09-29)
 
 
